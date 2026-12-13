@@ -144,6 +144,17 @@ not apply the 4 Pro's Allwinner bootloader instructions.
 | Regulatory country | `00` (world domain) until you set your actual country |
 | AlpacaBridge | `http://openastro.local:6800` or `http://172.24.1.1:6800` |
 
+**Connecting**
+
+- **On the hotspot** (`OpenAstro-XXXX`): `ssh astro@172.24.1.1`. This always
+  works: the access point starts automatically at every boot.
+- **On your network** (Ethernet or WiFi): `ssh astro@openastro.local`, or the
+  IP address your router assigned. `.local` names work on macOS, iOS,
+  Windows 10/11 and most Linux desktops.
+- **`openastro.lan`** works only if your router registers device names
+  (OpenWrt and GL.iNet do; many routers do not).
+- **If you change the hostname**, use `<new-name>.local`.
+
 The hotspot suffix is the last four hex digits of the first selected
 adapter's MAC, written on the first boot that finds a suitable radio.
 SSH host keys and the machine ID are generated per device. Default

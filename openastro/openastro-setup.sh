@@ -278,6 +278,47 @@ log "Setting system identity..."
 echo "$OA_HOSTNAME" > /etc/hostname
 if grep -q '^127.0.1.1' /etc/hosts; then sed -i "s/^127.0.1.1.*/127.0.1.1\t$OA_HOSTNAME/" /etc/hosts
 else echo -e "127.0.1.1\t$OA_HOSTNAME" >> /etc/hosts; fi
+
+# mDNS: avahi-daemon answers <hostname>.local on every interface, hotspot
+# included. It reads the hostname once, at startup, so follow later renames
+# (AlpacaBridge app, hostnamectl): when /etc/hostname changes, point
+# 127.0.1.1 at the new name and restart avahi.
+systemctl enable avahi-daemon >/dev/null 2>&1
+cat > /usr/local/sbin/openastro-hostname-sync << 'EOF'
+#!/bin/sh
+# Follow a hostname change: 127.0.1.1 in /etc/hosts (sudo resolves the local
+# name through it) and avahi's <name>.local. Run by
+# openastro-hostname-sync.path when /etc/hostname changes.
+set -e
+NAME=$(hostname)
+[ -n "$NAME" ] || exit 0
+if grep -q '^127\.0\.1\.1[[:space:]]' /etc/hosts; then
+    sed -i "s/^127\.0\.1\.1[[:space:]].*/127.0.1.1\t$NAME/" /etc/hosts
+else
+    printf '127.0.1.1\t%s\n' "$NAME" >> /etc/hosts
+fi
+systemctl try-restart avahi-daemon.service
+EOF
+chmod 755 /usr/local/sbin/openastro-hostname-sync
+cat > /etc/systemd/system/openastro-hostname-sync.path << 'EOF'
+[Unit]
+Description=OpenAstro: watch /etc/hostname for changes
+
+[Path]
+PathChanged=/etc/hostname
+
+[Install]
+WantedBy=multi-user.target
+EOF
+cat > /etc/systemd/system/openastro-hostname-sync.service << 'EOF'
+[Unit]
+Description=OpenAstro: follow a hostname change (/etc/hosts, mDNS)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/openastro-hostname-sync
+EOF
+systemctl enable openastro-hostname-sync.path >/dev/null 2>&1
 id "$OA_USER" >/dev/null 2>&1 || useradd -m -s /bin/bash -G sudo,dialout,plugdev,audio,video "$OA_USER"
 echo "${OA_USER}:${OA_PASS}" | chpasswd
 # Disable Armbian's interactive first-login wizard (credentials are baked in).
