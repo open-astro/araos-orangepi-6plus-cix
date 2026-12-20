@@ -268,7 +268,19 @@ compiler/runtime version and error output, not just the VA-bit count.
 ## Validation before publishing an image
 
 See [`hardware/orangepi6plus-cix/inventory.md`](hardware/orangepi6plus-cix/inventory.md)
-for the hardware acceptance checklist. Useful diagnostics:
+for the hardware acceptance checklist. On a freshly flashed board, as `astro`,
+about 2 minutes after the first boot, run the on-board check:
+
+```bash
+bash tests/openastro-verify.sh --rename
+```
+
+It checks Bluetooth (every controller, each one named by driver and USB id),
+`openastro.local` over avahi and that it follows a hostname change,
+AlpacaBridge on `:6800` and the hotspot, and should end with `0 failed`.
+`--rename` changes the hostname for a few seconds and then puts it back.
+
+Useful diagnostics:
 
 ```bash
 uname -a
