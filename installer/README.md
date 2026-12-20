@@ -31,7 +31,7 @@ installer's files or configuration into the target.
 ## Build
 
 Start from a verified normal OpenAstro `.img.xz`: the
-[v0.1.0 release image](https://github.com/open-astro/openastro-orangepi6plus/releases/tag/v0.1.0)
+[v0.1.0 release image](https://github.com/open-astro/araos-orangepi-6plus-cix/releases/tag/v0.1.0)
 or your own build (including the HID requirements, boot branding, and
 root-autologin fix). An installer carrying the v0.1.0 image has not yet been
 physically tested. On an ARM64 build host:

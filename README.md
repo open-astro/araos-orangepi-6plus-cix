@@ -1,13 +1,13 @@
 # OpenAstro for the Orange Pi 6 Plus
 
-<img src="https://www.openastro.net/wp-content/uploads/2026/04/OpenAstro_logo.png" alt="OpenAstro logo" width="420">
+<img src="docs/araos-logo.png" alt="AraOS logo" width="240">
 
-An Orange Pi 6 Plus port of [open-astro/openastro-orangepi4pro](https://github.com/open-astro/openastro-orangepi4pro),
+An Orange Pi 6 Plus port of [open-astro/araos-orangepi-4pro-a733](https://github.com/open-astro/araos-orangepi-4pro-a733),
 modified 2026-10-23. Armbian **Debian 13 (Trixie), minimal CLI**, with
 AlpacaBridge preinstalled, a NetworkManager WiFi hotspot, Ethernet DHCP,
 SSH, persistent logs, and ZWO USB HID permissions.
 
-**Status: [v0.1.0](https://github.com/open-astro/openastro-orangepi6plus/releases/tag/v0.1.0) is released and verified on the Orange Pi 6 Plus: the image boots, `astro` login works, and AlpacaBridge runs.**
+**Status: [v0.1.0](https://github.com/open-astro/araos-orangepi-6plus-cix/releases/tag/v0.1.0) is released and verified on the Orange Pi 6 Plus: the image boots, `astro` login works, and AlpacaBridge runs.**
 Pre-release test builds also passed native build, branded SD boot/artwork,
 Ethernet-backed hotspot client checks, and physical USB-to-NVMe
 installation/boot. **Astronomy equipment and USB-to-SD installation remain
@@ -34,13 +34,13 @@ those identifiers; do not attach both copies to the same board.
 
 ## Download
 
-Prebuilt images are on the [Releases page](https://github.com/open-astro/openastro-orangepi6plus/releases/latest).
+Prebuilt images are on the [Releases page](https://github.com/open-astro/araos-orangepi-6plus-cix/releases/latest).
 Download the image and its checksum, verify them, then
 [flash and boot](#flash-and-boot):
 
 ```bash
-curl -fLO --retry 3 https://github.com/open-astro/openastro-orangepi6plus/releases/latest/download/openastro-orangepi6plus.img.xz
-curl -fLO --retry 3 https://github.com/open-astro/openastro-orangepi6plus/releases/latest/download/openastro-orangepi6plus.img.xz.sha256
+curl -fLO --retry 3 https://github.com/open-astro/araos-orangepi-6plus-cix/releases/latest/download/openastro-orangepi6plus.img.xz
+curl -fLO --retry 3 https://github.com/open-astro/araos-orangepi-6plus-cix/releases/latest/download/openastro-orangepi6plus.img.xz.sha256
 sha256sum -c openastro-orangepi6plus.img.xz.sha256
 ```
 
@@ -59,8 +59,8 @@ board's running boot media.
 ```bash
 sudo apt update
 sudo apt install git parted e2fsprogs dosfstools util-linux fdisk udev xz-utils python3 curl
-git clone https://github.com/open-astro/openastro-orangepi6plus.git
-cd openastro-orangepi6plus
+git clone https://github.com/open-astro/araos-orangepi-6plus-cix.git
+cd araos-orangepi-6plus-cix
 mkdir -p images
 
 # Only use a trusted Armbian ARM64 UEFI Debian Trixie minimal image.
@@ -294,7 +294,7 @@ These check parsing and WiFi setup logic, not actual boot, radios, NAT, or USB d
 
 ## License and provenance
 
-Derived from [open-astro/openastro-orangepi4pro](https://github.com/open-astro/openastro-orangepi4pro)
+Derived from [open-astro/araos-orangepi-4pro-a733](https://github.com/open-astro/araos-orangepi-4pro-a733)
 at `37499f01e6c756fcea2d2c0823a78aa9bb435db5`. Modified files identify the
 Orange Pi 6 Plus port and date. See [LICENSE.md](LICENSE.md) (GPLv2).
 Armbian, AlpacaBridge, firmware, and other installed packages retain their
