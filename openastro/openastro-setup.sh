@@ -82,7 +82,7 @@ apt-get update -qq
 # them hotspot clients get DHCP+DNS but silently no internet.
 apt-get install -y -qq \
     network-manager wpasupplicant polkitd dnsmasq-base nftables iw wireless-regdb \
-    ca-certificates curl gnupg iproute2 openssh-server sudo avahi-daemon bluez \
+    ca-certificates curl gnupg iproute2 openssh-server sudo avahi-daemon libnss-mdns bluez \
     firmware-iwlwifi firmware-atheros firmware-brcm80211 firmware-mediatek firmware-realtek \
     >/dev/null
 
@@ -284,6 +284,15 @@ else echo -e "127.0.1.1\t$OA_HOSTNAME" >> /etc/hosts; fi
 # (AlpacaBridge app, hostnamectl): when /etc/hostname changes, point
 # 127.0.1.1 at the new name and restart avahi.
 systemctl enable avahi-daemon >/dev/null 2>&1
+# The board can also look up other machines' .local names (a camera, mount or
+# PC by name): libnss-mdns plus mdns4_minimal in the hosts line. Its postinst
+# normally adds that line; make sure, since some base images ship their own
+# nsswitch.conf.
+if ! grep -qE '^hosts:.*mdns4' /etc/nsswitch.conf; then
+    sed -i -E 's/^(hosts:.*[[:space:]])dns([[:space:]]|$)/\1mdns4_minimal [NOTFOUND=return] dns\2/' /etc/nsswitch.conf
+fi
+grep -qE '^hosts:.*mdns4' /etc/nsswitch.conf \
+    || echo "WARNING: could not add mdns4_minimal to /etc/nsswitch.conf; .local lookups from the board will fail"
 cat > /usr/local/sbin/openastro-hostname-sync << 'EOF'
 #!/bin/sh
 # Follow a hostname change: 127.0.1.1 in /etc/hosts (sudo resolves the local
