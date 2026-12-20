@@ -1,4 +1,4 @@
-# OpenAstro for the Orange Pi 6 Plus
+# AraOS for the Orange Pi 6 Plus
 
 <img src="docs/araos-logo.png" alt="AraOS logo" width="240">
 
@@ -161,7 +161,7 @@ SSH host keys and the machine ID are generated per device. Default
 credentials are for initial setup, **not safe for an untrusted network**.
 
 New builds use the OpenAstro logo as GRUB's background and label its menu
-OpenAstro, keeping the existing three-second automatic boot and visible
+AraOS, keeping the existing three-second automatic boot and visible
 kernel diagnostics. The [artwork](openastro/assets/README.md) does not replace
 the board's UEFI/CIX startup image or the kernel logo; those are outside
 this filesystem customization. No Plymouth splash stack is added.
