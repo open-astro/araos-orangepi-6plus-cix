@@ -96,7 +96,6 @@ fi
 
 install -d "$MNT/opt/openastro"
 install -m 0755 "$REPODIR"/openastro/*.sh "$MNT/opt/openastro/"
-install -D -m 0644 "$REPODIR/openastro/assets/grub-background.png" "$MNT/opt/openastro/assets/grub-background.png"
 log "Running OpenAstro setup..."
 chroot "$MNT" /bin/bash -c 'cd /opt/openastro && ./openastro-setup.sh'
 if [ -n "${OPENASTRO_INSTALLER_PAYLOAD:-}" ]; then

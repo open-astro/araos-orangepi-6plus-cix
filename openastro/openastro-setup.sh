@@ -44,7 +44,6 @@ if ! grep -qx 'ID=debian' /etc/os-release || ! grep -qx 'VERSION_CODENAME=trixie
     fail "Expected Debian Trixie."
 fi
 [ -f "$SETUPDIR/openastro-ap-iface.sh" ] || fail "Missing companion openastro-ap-iface.sh."
-[ -f "$SETUPDIR/assets/grub-background.png" ] || fail "Missing OpenAstro GRUB artwork."
 # Keep values safe for the NetworkManager keyfile and per-board suffix.
 [[ "$AP_SSID" =~ ^[a-zA-Z0-9][a-zA-Z0-9\ ._-]{0,26}$ ]] || fail "SSID must be 1-27 simple ASCII characters (letters, digits, spaces, ._-)."
 [ "${#AP_PASSPHRASE}" -ge 8 ] && [ "${#AP_PASSPHRASE}" -le 63 ] || fail "AP passphrase must be 8-63 characters."
@@ -86,12 +85,16 @@ apt-get install -y -qq \
     firmware-iwlwifi firmware-atheros firmware-brcm80211 firmware-mediatek firmware-realtek \
     >/dev/null
 
-# GRUB branding; board firmware and the kernel's compiled-in logo are separate.
-install -D -m 0644 "$SETUPDIR/assets/grub-background.png" /usr/share/images/openastro/grub-background.png
+# GRUB: the menu entry reads "AraOS GNU/Linux"; no background picture. The
+# empty GRUB_BACKGROUND matters: without it Debian's 05_debian_theme falls
+# back to the base image's /usr/share/images/grub/wallpaper.png. Board
+# firmware and the kernel's compiled-in logo are separate.
 cat > /etc/default/grub.d/99-openastro-branding.cfg <<'EOF'
-GRUB_DISTRIBUTOR="OpenAstro"
-GRUB_BACKGROUND="/usr/share/images/openastro/grub-background.png"
+GRUB_DISTRIBUTOR="AraOS"
+GRUB_BACKGROUND=""
 EOF
+# Older builds installed a logo background; drop it when re-run on a board.
+rm -rf /usr/share/images/openastro
 
 # ============================================================
 # Networking (NetworkManager manages everything - fleet standard)

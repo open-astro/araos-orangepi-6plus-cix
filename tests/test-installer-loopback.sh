@@ -53,7 +53,7 @@ prepare_uefi_partitions "$LOOP"
 mount_uefi_image
 refresh_uefi_boot
 grep -F "root=UUID=$ROOT_UUID" "$MNT/boot/grub/grub.cfg" >/dev/null
-grep -F 'OpenAstro GNU/Linux' "$MNT/boot/grub/grub.cfg" >/dev/null
+grep -F 'AraOS GNU/Linux' "$MNT/boot/grub/grub.cfg" >/dev/null
 [ "$(blkid -p -s UUID -o value "$ROOT")" = "$ROOT_UUID" ]
 [ "$(blkid -p -s UUID -o value "$EFI")" = "$EFI_UUID" ]
 [ ! -s "$MNT/etc/machine-id" ]
