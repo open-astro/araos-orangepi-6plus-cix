@@ -109,8 +109,7 @@ image/DTB/headers packages; a DTB package is not required on UEFI systems.
 
 [`openastro/openastro-setup.sh`](openastro/openastro-setup.sh) can also be run
 on a booted Armbian Trixie ARM64 board with its companion
-[`openastro-ap-iface.sh`](openastro/openastro-ap-iface.sh) and the `assets/`
-directory alongside it.
+[`openastro-ap-iface.sh`](openastro/openastro-ap-iface.sh) alongside it.
 **Re-running resets the login password and hotspot profile and replaces
 netplan YAML files.** Do not run it over your only network connection without
 console/recovery access. Reboot afterwards.
@@ -160,11 +159,10 @@ adapter's MAC, written on the first boot that finds a suitable radio.
 SSH host keys and the machine ID are generated per device. Default
 credentials are for initial setup, **not safe for an untrusted network**.
 
-New builds use the OpenAstro logo as GRUB's background and label its menu
-AraOS, keeping the existing three-second automatic boot and visible
-kernel diagnostics. The [artwork](openastro/assets/README.md) does not replace
-the board's UEFI/CIX startup image or the kernel logo; those are outside
-this filesystem customization. No Plymouth splash stack is added.
+New builds label GRUB's menu entry AraOS, with no background picture,
+keeping the existing three-second automatic boot and visible kernel
+diagnostics. The board's UEFI/CIX startup image and the kernel logo are
+outside this filesystem customization. No Plymouth splash stack is added.
 
 **Verified on hardware (v0.1.0):** the image boots on the Orange Pi 6 Plus,
 the `astro` login works, and AlpacaBridge runs.
