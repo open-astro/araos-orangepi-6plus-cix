@@ -2,8 +2,9 @@
 
 Port started 2026-10-23. **v0.1.0 is released and verified on hardware: the
 image boots, `astro` login works, and AlpacaBridge runs. Pre-release builds
-passed hotspot client and USB-to-NVMe installation checks; equipment tests and
-USB-to-SD installation remain pending.** Do not
+passed hotspot client and USB-to-NVMe installation checks. Astronomy equipment
+has since been tested, including a ZWO EAF and EFW; USB-to-SD installation
+remains pending.** Do not
 inherit the Orange Pi 4 Pro's validation claims, kernel, or WiFi assumptions.
 
 | Item | Target / evidence |
