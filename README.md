@@ -10,8 +10,9 @@ SSH, persistent logs, and ZWO USB HID permissions.
 **Status: [v0.1.0](https://github.com/open-astro/araos-orangepi-6plus-cix/releases/tag/v0.1.0) is released and verified on the Orange Pi 6 Plus: the image boots, `astro` login works, and AlpacaBridge runs.**
 Pre-release test builds also passed native build, branded SD boot/artwork,
 Ethernet-backed hotspot client checks, and physical USB-to-NVMe
-installation/boot. **Astronomy equipment and USB-to-SD installation remain
-untested.** Upstream Git history and the GPLv2 license are preserved.
+installation/boot. The board has also been tested with astronomy equipment,
+including a ZWO EAF focuser and EFW filter wheel. **USB-to-SD installation
+remains untested.** Upstream Git history and the GPLv2 license are preserved.
 
 | Hardware | Target |
 |----------|--------|
