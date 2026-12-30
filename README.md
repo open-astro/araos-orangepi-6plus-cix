@@ -146,8 +146,8 @@ not apply the 4 Pro's Allwinner bootloader instructions.
 
 **Connecting**
 
-- **On the hotspot** (`OpenAstro-XXXX`): `ssh astro@172.24.1.1`. This always
-  works: the access point starts automatically at every boot.
+- **On the hotspot** (`OpenAstro-XXXX`): `ssh astro@172.24.1.1`. The
+  hotspot starts automatically at every boot.
 - **On your network** (Ethernet or WiFi): `ssh astro@openastro.local`, or the
   IP address your router assigned. `.local` names work on macOS, iOS,
   Windows 10/11 and most Linux desktops.
@@ -191,6 +191,18 @@ client). With no suitable radio, Ethernet and AlpacaBridge still start;
 the journal reports the missing hotspot. Attach an adapter before boot;
 reboot after replacing it. An optional parent-interface selection is stored
 in `/etc/default/openastro-ap`.
+
+### WiFi: hotspot and your home network
+
+**Can it do both at the same time? Don't count on it.** With the tested Intel
+AX210 card, use the hotspot **or** join your WiFi network. The card can only do
+both if your network is on the same channel as the hotspot (2.4 GHz channel 6),
+and that hasn't been tested.
+
+- **To have both, connect the board to your network with Ethernet.** The
+  hotspot stays on, and devices on it get internet through the cable.
+- A second WiFi adapter that Linux supports can also join your network while
+  the AX210 runs the hotspot. This hasn't been tested on this board either.
 
 **AX210 limits** ([Linux wireless documentation](https://wireless.docs.kernel.org/en/latest/en/users/drivers/iwlwifi.html)):
 
